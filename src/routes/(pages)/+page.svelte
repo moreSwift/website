@@ -58,10 +58,6 @@
 </script>
 
 <style>
-  section {
-    margin-bottom: 4rem;
-  }
-
   #hero {
     display: flex;
     flex-direction: column;
@@ -107,10 +103,6 @@
 		#hero {
 		  margin-top: 2rem;
 		  margin-bottom: 3rem;
-		}
-
-		section {
-		  margin-bottom: 2rem;
 		}
 
 		.double-column {

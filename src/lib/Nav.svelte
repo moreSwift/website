@@ -2,9 +2,24 @@
 	import logo from "$lib/assets/logo.svg";
 
   let links = [
-  	["Sponsor", "https://opencollective.com/moreswift"],
-  	["GitHub", "https://github.com/moreSwift"],
-  	["Discord", "/discord"],
+  	{
+  		title: "Sponsor",
+  		href: "https://opencollective.com/moreswift",
+  	},
+  	{
+  		title: "Blog",
+  		href: "/blog",
+  	},
+  	{
+  		title: "GitHub",
+  		href: "https://github.com/moreSwift",
+  		icon: "/images/logos/github.webp",
+  	},
+  	{
+  		title: "Discord",
+  		href: "/discord",
+  		icon: "/images/logos/discord.webp",
+  	},
   ]
 </script>
 
@@ -49,6 +64,10 @@
 		color: #ef2f86;
 	}
 
+	.icon {
+		display: none;
+	}
+
 	@media screen and (max-width: 600px) {
 		nav {
 			font-size: 1rem;
@@ -61,6 +80,15 @@
 
 		#tabs {
 			gap: 1rem;
+		}
+
+		.icon {
+			display: block;
+			height: 1.2rem;
+		}
+
+		.mobile-hidden {
+			display: none;
 		}
 	}
 </style>
@@ -75,9 +103,16 @@
 		</li>
 	</ul>
 	<ul id="tabs">
-		{#each links as [label, link]}
+		{#each links as link}
 			<li>
-				<a href={link} id={label.toLowerCase() + "-link"}>{label}</a>
+				<a href={link.href} id={link.title.toLowerCase() + "-link"}>
+					<span class={link.icon !== undefined ? "mobile-hidden" : ""}>
+						{link.title}
+					</span>
+					{#if link.icon !== undefined}
+						<img src={link.icon} alt={`${link.title} icon`} class="icon" />
+					{/if}
+				</a>
 			</li>
 		{/each}
 	</ul>

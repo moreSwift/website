@@ -50,9 +50,17 @@
 		margin-bottom: 4rem;
 	}
 
+	section {
+		margin-bottom: 4rem;
+	}
+
 	@media screen and (max-width: 600px) {
 		main {
 			margin-bottom: 2rem;
+		}
+
+		section {
+		  margin-bottom: 2rem;
 		}
 
 		:root {
