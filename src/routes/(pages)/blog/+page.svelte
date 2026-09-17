@@ -1,8 +1,12 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
-	let posts = data.posts;
+	let posts = $derived(data.posts);
 </script>
+
+<svelte:head>
+	<title>moreSwift Blog</title>
+</svelte:head>
 
 <section id="overview">
 	<h2>moreSwift blog</h2>

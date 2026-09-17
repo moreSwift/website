@@ -1,7 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { getPost, renderMarkdown } from '$lib/blog';
-import { marked } from 'marked';
 
 export const load: PageServerLoad = async ({ params }) => {
 	let post;

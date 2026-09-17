@@ -3,12 +3,14 @@
 	type Props = {
 		data: PageData;
 	};
-	let { data }: Props = $props();
-	let post = data.post;
+	const { data }: Props = $props();
+	const post = $derived(data.post);
 </script>
 
 <svelte:head>
 	<link rel="stylesheet" href="/css/hljs-gruvbox-dark-pale.css" />
+	<meta name="description" content={post.overview} />
+	<title>{post.title}</title>
 </svelte:head>
 
 <article>
