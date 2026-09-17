@@ -31,6 +31,18 @@
 		margin-top: 2rem;
 	}
 
+	.author {
+		margin-top: 0.25rem;
+	}
+
+	.content {
+		margin-top: 1.5rem;
+	}
+
+	article {
+		--font-scale: 1.15;
+	}
+
 	.content :global {
 		h1,
 		h2,
@@ -38,17 +50,26 @@
 		h4,
 		h5,
 		h6 {
-			margin-top: 1rem;
+			margin-top: 1.5rem;
 			margin-bottom: 0;
 		}
 
 		p {
-			margin-top: 0.5rem;
-			margin-bottom: 0.5rem;
+			margin-top: 0.4rem;
+			margin-bottom: 0.7rem;
 		}
 
 		code {
 			border-radius: 0.5rem;
+		}
+
+		p,
+		li {
+			font-size: 1.2rem;
+		}
+
+		code {
+			font-size: 1rem;
 		}
 	}
 

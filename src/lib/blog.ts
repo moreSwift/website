@@ -1,5 +1,6 @@
 import hljs from 'highlight.js';
 import { Marked } from 'marked';
+import { gfmHeadingId } from 'marked-gfm-heading-id';
 import { markedHighlight } from 'marked-highlight';
 import { promises } from 'node:fs';
 import { join } from 'node:path';
@@ -81,7 +82,8 @@ export async function renderMarkdown(markdown: string): Promise<string> {
 				const language = hljs.getLanguage(lang) ? lang : 'plaintext';
 				return hljs.highlight(code, { language }).value;
 			}
-		})
+		}),
+		gfmHeadingId()
 	);
 	return await marked.parse(markdown, { async: true });
 }

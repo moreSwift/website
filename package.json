@@ -37,6 +37,7 @@
 		"@sveltejs/adapter-cloudflare": "^7.2.4",
 		"highlight.js": "^11.12.0",
 		"marked": "^18.0.13",
+		"marked-gfm-heading-id": "^4.1.4",
 		"marked-highlight": "^2.2.4",
 		"yaml": "^2.9.1"
 	}
