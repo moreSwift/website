@@ -1,27 +1,52 @@
 <script lang="ts">
-	import logo from "$lib/assets/logo.svg";
+	import logo from '$lib/assets/logo.svg';
 
-  let links = [
-  	{
-  		title: "Sponsor",
-  		href: "https://opencollective.com/moreswift",
-  	},
-  	{
-  		title: "Blog",
-  		href: "/blog",
-  	},
-  	{
-  		title: "GitHub",
-  		href: "https://github.com/moreSwift",
-  		icon: "/images/logos/github.webp",
-  	},
-  	{
-  		title: "Discord",
-  		href: "/discord",
-  		icon: "/images/logos/discord.webp",
-  	},
-  ]
+	let links = [
+		{
+			title: 'Sponsor',
+			href: 'https://opencollective.com/moreswift'
+		},
+		{
+			title: 'Blog',
+			href: '/blog'
+		},
+		{
+			title: 'GitHub',
+			href: 'https://github.com/moreSwift',
+			icon: '/images/logos/github.webp'
+		},
+		{
+			title: 'Discord',
+			href: '/discord',
+			icon: '/images/logos/discord.webp'
+		}
+	];
 </script>
+
+<nav>
+	<ul>
+		<li>
+			<img src={logo} alt="The moreSwift logo" />
+		</li>
+		<li>
+			<a href="/">moreSwift</a>
+		</li>
+	</ul>
+	<ul id="tabs">
+		{#each links as link}
+			<li>
+				<a href={link.href} id={link.title.toLowerCase() + '-link'}>
+					<span class={link.icon !== undefined ? 'mobile-hidden' : ''}>
+						{link.title}
+					</span>
+					{#if link.icon !== undefined}
+						<img src={link.icon} alt={`${link.title} icon`} class="icon" />
+					{/if}
+				</a>
+			</li>
+		{/each}
+	</ul>
+</nav>
 
 <style>
 	nav {
@@ -92,28 +117,3 @@
 		}
 	}
 </style>
-
-<nav>
-	<ul>
-		<li>
-			<img src={logo} alt="The moreSwift logo" />
-		</li>
-		<li>
-			<a href="/">moreSwift</a>
-		</li>
-	</ul>
-	<ul id="tabs">
-		{#each links as link}
-			<li>
-				<a href={link.href} id={link.title.toLowerCase() + "-link"}>
-					<span class={link.icon !== undefined ? "mobile-hidden" : ""}>
-						{link.title}
-					</span>
-					{#if link.icon !== undefined}
-						<img src={link.icon} alt={`${link.title} icon`} class="icon" />
-					{/if}
-				</a>
-			</li>
-		{/each}
-	</ul>
-</nav>

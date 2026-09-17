@@ -1,18 +1,33 @@
 <script lang="ts">
-	import Nav from "$lib/Nav.svelte";
+	import Nav from '$lib/Nav.svelte';
 
 	let { children } = $props();
 </script>
 
+<svelte:head>
+	<title>moreSwift</title>
+</svelte:head>
+
+<Nav />
+
+<main>
+	{@render children()}
+</main>
+
 <style>
 	:root {
-		font-family: "Inter", sans-serif;
+		font-family: 'Inter', sans-serif;
 		--font-scale: 1.2;
 	}
 
 	:global {
-		h1, h2, h3, h4, h5, h6 {
-			font-family: "Plus Jakarta Sans", sans-serif;
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			font-family: 'Plus Jakarta Sans', sans-serif;
 			margin-top: 0;
 			margin-bottom: 1rem;
 		}
@@ -60,7 +75,7 @@
 		}
 
 		section {
-		  margin-bottom: 2rem;
+			margin-bottom: 2rem;
 		}
 
 		:root {
@@ -68,13 +83,3 @@
 		}
 	}
 </style>
-
-<svelte:head>
-	<title>moreSwift</title>
-</svelte:head>
-
-<Nav />
-
-<main>
-	{@render children()}
-</main>
