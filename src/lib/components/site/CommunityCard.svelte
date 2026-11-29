@@ -56,7 +56,7 @@
 
 		<div class="mt-auto pt-5">
 			<div class="flex items-center justify-between gap-2 border-t border-white/10 pt-3">
-				<span class="truncate font-mono text-[9px] tracking-[0.03em] text-paper/45"
+				<span class="truncate text-[10px] text-paper/45"
 					>{link.handle}</span
 				>
 				<span

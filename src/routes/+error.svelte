@@ -11,7 +11,7 @@
 
 <div class="flex min-h-[60vh] items-center justify-center py-20">
 	<div class="mx-auto max-w-md px-5 text-center">
-		<p class="font-mono text-[10px] uppercase tracking-[0.2em] text-brand">
+		<p class="text-[11px] font-semibold uppercase text-brand">
 			{page.status === 404 ? '404' : page.status}
 		</p>
 		<h1 class="mt-3 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">

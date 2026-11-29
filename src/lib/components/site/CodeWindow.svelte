@@ -38,7 +38,7 @@
 		</span>
 		<span
 			class={cn(
-				'ml-1 truncate font-mono text-[10px] tracking-[0.04em]',
+				'ml-1 truncate font-mono text-[10px]',
 				tone === 'dark' ? 'text-paper/45' : 'text-ink-soft'
 			)}>{title}</span
 		>

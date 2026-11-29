@@ -74,7 +74,7 @@
 			<div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
 				{#each columns as column (column.title)}
 					<div>
-						<p class="font-mono text-[9px] uppercase tracking-[0.18em] text-paper/45">
+						<p class="text-[10px] font-semibold uppercase text-paper/45">
 							{column.title}
 						</p>
 						<ul class="mt-3 space-y-2.5">

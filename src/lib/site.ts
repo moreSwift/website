@@ -5,9 +5,8 @@ export const site = {
 		'moreSwift builds open-source tools that let you write one Swift codebase and ship it natively to macOS, Windows, Linux, iOS and Android.',
 	github: 'https://github.com/moreSwift',
 	discord: '/discord',
-	// TODO: create this mailbox (Cloudflare Email Routing is already configured for the domain)
-	// or change it to an address that is monitored before deploying.
 	contact: 'hello@moreswift.dev',
+	calendar: 'https://cal.com/rohan-van-klinken/intro-call',
 	sponsor: 'https://opencollective.com/moreswift',
 	youtube: 'https://www.youtube.com/@moreSwift/videos',
 	swiftCrossUI: 'https://swiftcrossui.dev',

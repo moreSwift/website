@@ -59,7 +59,7 @@
 		</span>
 		<div class="max-w-2xl">
 			{#if eyebrow}
-				<p class={cn('font-mono text-[10px] uppercase tracking-[0.18em]', style.eyebrow)}>
+				<p class={cn('text-[10px] font-semibold uppercase', style.eyebrow)}>
 					{eyebrow}
 				</p>
 			{/if}

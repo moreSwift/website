@@ -14,19 +14,16 @@
 
 	const problems = [
 		{
-			number: '01',
-			title: 'A second UI codebase costs more than it looks',
-			body: 'Two teams, two bug backlogs, two design systems, and every feature built twice. The cost isn’t the first port — it’s every release after it.'
+			title: 'Every feature is built twice',
+			body: 'Two teams, two bug backlogs, two design systems. The cost isn’t the first port — it’s every release after it.'
 		},
 		{
-			number: '02',
+			title: 'The gap widens with every release',
+			body: 'While the second platform waits, its backlog grows. By the time it ships, the first platform has moved on.'
+		},
+		{
 			title: 'A web wrapper is a compromise your users can feel',
 			body: 'Latency, text editing, colour, menus, file dialogs, plugin and host integration. For pro tools, “good enough” is usually the thing customers switch away from.'
-		},
-		{
-			number: '03',
-			title: 'You don’t need to rewrite to add a platform',
-			body: 'Start with one self-contained area, or a new platform build. Keep native components wherever they matter. Nothing already shipped has to be thrown away.'
 		}
 	];
 
@@ -36,7 +33,7 @@
 			price: 'from $2,000',
 			meta: 'Fixed fee · 5 working days',
 			description:
-				'A written, no-obligation assessment of what a Windows and/or Linux build of your app would actually take.',
+				'A written assessment of what a Windows and/or Linux build of your app would take.',
 			includes: [
 				'Codebase and dependency review',
 				'Platform and feature gap analysis',
@@ -55,7 +52,7 @@
 				'We do the port with you or for you: native Windows and Linux builds from your existing SwiftUI-style code, with native punch-throughs where needed.',
 			includes: [
 				'One UI codebase, native widgets',
-				'Signed installers (.msi, .deb, .rpm, AppImage)',
+				'Signed installers (.msi, .rpm, AppImage)',
 				'CI, packaging and release setup',
 				'Native components for the hard parts',
 				'Handover, documentation and pairing'
@@ -131,11 +128,7 @@
 	const faqs = [
 		{
 			q: 'Do we have to rewrite our app?',
-			a: 'No. The usual starting point is one self-contained area — settings, onboarding, licensing, account management — or a new platform build. You can keep native AppKit, WinUI, UIKit or Compose components wherever the design or performance demands it, and host SwiftCrossUI views inside an existing app (or the other way around).'
-		},
-		{
-			q: 'What if our app uses a lot of custom AppKit or UIKit views?',
-			a: 'That is the normal case. SwiftCrossUI can host native views, and you can host SwiftCrossUI views inside an existing app. We map which screens are worth sharing and which should stay native. Pro tools usually keep the editor or canvas native and share the shell.'
+			a: 'No. The usual starting point is one self-contained area — settings, onboarding, licensing, account management — or a new platform build. You can keep native AppKit, WinUI, UIKit or Compose components wherever the design or performance demands it, and host SwiftCrossUI views inside an existing app (or the other way around). Pro tools usually keep the editor or canvas native and share the shell.'
 		},
 		{
 			q: 'What happens if moreSwift disappears?',
@@ -151,11 +144,7 @@
 		},
 		{
 			q: 'What does the paid assessment include?',
-			a: 'One week, fixed fee. We review the codebase and dependencies, test the platform gaps, and give you a written plan with a fixed quote for the port. You keep the document whether or not you proceed. Assessments usually start within two weeks.'
-		},
-		{
-			q: 'What if we only need one screen?',
-			a: 'That is the usual starting point. Port one self-contained area — settings, onboarding, licensing — and keep the rest native. You can measure the result before committing to more.'
+			a: 'One week, fixed fee. You get a written plan, a fixed quote for the port, and you keep the document whether or not you proceed. Assessments usually start within two weeks.'
 		},
 		{
 			q: 'Do you work with agencies?',
@@ -212,14 +201,27 @@
 					<ArrowRight class="size-4" weight="bold" aria-hidden="true" />
 				</Button>
 				<Button
-					href="#how"
+					href={site.calendar}
+					target="_blank"
+					rel="noreferrer"
 					variant="outline"
 					size="lg"
 					class="h-11 gap-2 rounded-md border-line bg-transparent px-5 text-[13px] font-semibold text-ink shadow-none hover:bg-paper-deep"
 				>
-					See how a port works
+					Book a 20-minute intro
+					<ArrowUpRight class="size-3.5" weight="bold" aria-hidden="true" />
 				</Button>
 			</div>
+
+			<p class="mt-4 text-[13px] leading-relaxed text-ink-soft">
+				<a
+					href="#how"
+					class="inline-flex items-center gap-1.5 font-semibold text-ink underline-offset-4 hover:text-brand hover:underline"
+				>
+					See how a port works
+					<ArrowRight class="size-3.5" weight="bold" aria-hidden="true" />
+				</a>
+			</p>
 
 			<p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-relaxed text-ink-soft">
 				<span class="inline-flex items-center gap-1.5">
@@ -228,8 +230,6 @@
 				</span>
 				<span class="text-line">·</span>
 				<span>MIT &amp; Apache 2.0</span>
-				<span class="text-line">·</span>
-				<span>1,800+ GitHub stars</span>
 			</p>
 		</div>
 
@@ -255,9 +255,9 @@
 
 			<div class="relative z-10 -my-4 flex justify-center">
 				<span
-					class="grid size-10 place-items-center rounded-full border border-line bg-white text-ink shadow-sm"
+					class="grid size-11 place-items-center rounded-full border border-line bg-white text-ink shadow-sm"
 				>
-					<ArrowRight class="size-4 rotate-90" weight="bold" aria-hidden="true" />
+					<ArrowRight class="size-5 rotate-90" weight="bold" aria-hidden="true" />
 				</span>
 			</div>
 
@@ -290,14 +290,13 @@
 	<SectionHeading
 		title="The second codebase"
 		titleAccent="is the expensive one."
-		lead="A second codebase isn’t a one-off port cost. It’s a permanent tax on every release — and the reason the Windows build always trails."
+		lead="A second codebase isn’t a one-off port cost. It’s a permanent tax on every release."
 	/>
 
 	<div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-		{#each problems as problem (problem.number)}
+		{#each problems as problem (problem.title)}
 			<div class="frame flex h-full flex-col p-6 sm:p-7">
-				<span class="font-mono text-[11px] tracking-[0.06em] text-brand">{problem.number}</span>
-				<h3 class="mt-4 text-[1.3rem] font-display font-medium leading-snug text-ink">
+				<h3 class="text-[1.3rem] font-display font-medium leading-snug text-ink">
 					{problem.title}
 				</h3>
 				<p class="mt-3 text-[13.5px] leading-relaxed text-ink-soft">{problem.body}</p>
@@ -307,190 +306,146 @@
 </Section>
 
 <!-- Proof -->
-<section id="proof" class="border-b border-line bg-paper-deep/45">
-	<div class="shell py-14 sm:py-20">
-		<div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
-			<div>
-				<h2
-					class="max-w-[22ch] text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.7rem]"
-				>
-					Trusted in
-					<span class="italic text-brand">production.</span>
-				</h2>
-				<p class="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-ink-soft">
-					Video Village makes film-emulation and post-production tools for filmmakers. Their plugin
-					manager ships on Linux as a SwiftCrossUI app, bundled by Swift Bundler. The Windows
-					consolidation is in progress.
-				</p>
+<Section id="proof" tone="muted">
+	<div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
+		<div>
+			<SectionHeading title="Trusted in" titleAccent="production." />
 
-				<div class="mt-8 grid grid-cols-3 gap-6 border-t border-brand/20 pt-6">
-					<div>
-						<p class="font-display text-[2rem] leading-none text-brand">1,800+</p>
-						<p class="mt-1.5 font-mono text-[9px] tracking-[0.06em] text-ink-soft">GitHub stars</p>
-					</div>
-					<div>
-						<p class="font-display text-[2rem] leading-none text-brand">26</p>
-						<p class="mt-1.5 font-mono text-[9px] tracking-[0.06em] text-ink-soft">Contributors</p>
-					</div>
-					<div>
-						<p class="font-display text-[2rem] leading-none text-brand">7</p>
-						<p class="mt-1.5 font-mono text-[9px] tracking-[0.06em] text-ink-soft">Platforms</p>
-					</div>
+			<div class="mt-8 grid grid-cols-3 gap-6 border-t border-brand/20 pt-6">
+				<div>
+					<p class="font-display text-[2rem] leading-none text-brand">1,800+</p>
+					<p class="mt-1.5 text-[10.5px] text-ink-soft">GitHub stars</p>
+				</div>
+				<div>
+					<p class="font-display text-[2rem] leading-none text-brand">26</p>
+					<p class="mt-1.5 text-[10.5px] text-ink-soft">Contributors</p>
+				</div>
+				<div>
+					<p class="font-display text-[2rem] leading-none text-brand">7</p>
+					<p class="mt-1.5 text-[10.5px] text-ink-soft">Build targets</p>
 				</div>
 			</div>
 
-			<div class="frame border-brand/20 bg-card p-6 sm:p-7">
-				<p class="font-mono text-[10px] tracking-[0.06em] text-brand">Case note · 001</p>
-				<h3 class="mt-3 text-[1.35rem] font-display font-medium text-ink">
-					Video Village — plugin manager
-				</h3>
-				<p class="mt-2 text-[13px] leading-relaxed text-ink-soft">
-					A native desktop app for installing, licensing and managing a suite of film-emulation plugins.
-					The Linux build was delivered with SwiftCrossUI and Swift Bundler; the Windows and Linux
-					codebases are being consolidated.
-				</p>
-
-				<dl class="mt-5 space-y-2.5 border-t border-brand/20 pt-4 font-mono text-[11.5px]">
-					<div class="flex justify-between gap-4">
-						<dt class="text-ink-soft">Platform</dt>
-						<dd class="text-right text-ink">Linux → Windows</dd>
-					</div>
-					<div class="flex justify-between gap-4">
-						<dt class="text-ink-soft">UI</dt>
-						<dd class="text-right text-ink">SwiftCrossUI · GTK 4 / WinUI 3</dd>
-					</div>
-					<div class="flex justify-between gap-4">
-						<dt class="text-ink-soft">Distribution</dt>
-						<dd class="text-right text-ink">Swift Bundler · signed installers</dd>
-					</div>
-					<div class="flex justify-between gap-4">
-						<dt class="text-ink-soft">Status</dt>
-						<dd class="text-right text-brand">Linux shipped · Windows in progress</dd>
-					</div>
-				</dl>
-
-				<p class="mt-5 text-[12px] leading-relaxed text-ink-soft/80">
-					Want to talk to them? We can ask whether they are open to a reference call once we are
-					talking seriously.
-				</p>
+			<div class="mt-8 border-t border-brand/20 pt-6">
+				<p class="text-[14px] leading-relaxed text-ink-soft">Want this for your app?</p>
+				<div class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+					<Button
+						href={mailto}
+						class="h-11 w-full justify-center gap-2 rounded-md bg-ink px-5 text-[13px] font-semibold text-paper hover:bg-ink/90 sm:w-fit"
+					>
+						Start with a one-page outline
+						<ArrowRight class="size-4" weight="bold" aria-hidden="true" />
+					</Button>
+					<a
+						href={site.calendar}
+						target="_blank"
+						rel="noreferrer"
+						class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink underline-offset-4 hover:text-brand hover:underline"
+					>
+						or book a 20-minute intro
+						<ArrowUpRight class="size-3.5" weight="bold" aria-hidden="true" />
+					</a>
+				</div>
 			</div>
 		</div>
 
-		<div
-			class="mt-10 flex flex-col gap-4 border-t border-brand/20 pt-6 sm:flex-row sm:items-center sm:justify-between"
-		>
-			<p class="text-[14px] leading-relaxed text-ink-soft">Want this for your app?</p>
-			<Button
-				href={mailto}
-				class="h-10 w-fit gap-2 rounded-md bg-ink px-4 text-[13px] font-semibold text-paper hover:bg-ink/90"
-			>
-				Start with a one-page outline
-				<ArrowRight class="size-4" weight="bold" aria-hidden="true" />
-			</Button>
+		<div class="frame border-brand/20 bg-card p-6 sm:p-7">
+			<p class="text-[11px] font-medium text-brand">Case study</p>
+			<h3 class="mt-3 text-[1.35rem] font-display font-medium text-ink">
+				Video Village Plugins
+			</h3>
+			<p class="mt-2 text-[13px] leading-relaxed text-ink-soft">
+				Video Village’s native desktop app for installing, licensing and managing their visual effects plugins.
+			</p>
+
+			<dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2.5 border-t border-brand/20 pt-4 text-[12px]">
+				<div class="contents">
+					<dt class="text-ink-soft">Platform</dt>
+					<dd class="text-ink">Linux → Windows</dd>
+				</div>
+				<div class="contents">
+					<dt class="text-ink-soft">UI</dt>
+					<dd class="text-ink">SwiftCrossUI · GTK 4 / WinUI 3</dd>
+				</div>
+				<div class="contents">
+					<dt class="text-ink-soft">Distribution</dt>
+					<dd class="text-ink">Swift Bundler · signed installers</dd>
+				</div>
+				<div class="contents">
+					<dt class="text-ink-soft">Status</dt>
+					<dd class="text-brand">Linux shipped · Windows in progress</dd>
+				</div>
+			</dl>
 		</div>
 	</div>
-</section>
+</Section>
 
 <!-- Platform support -->
-<section class="border-b border-line bg-paper">
-	<div class="shell py-10 sm:py-12">
-		<div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
-			<div>
-				<h2
-					class="max-w-[22ch] text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.5rem]"
-				>
-					Platform support
-				</h2>
-				<p class="mt-4 max-w-[36rem] text-[15px] leading-relaxed text-ink-soft">
-					macOS and Linux are in production. Windows is early production. Mobile is still
-					catching up.
-				</p>
-				<p class="mt-3 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
-					<span class="font-semibold text-ink">
-						If you need iOS and Android at parity today, we’re not the right fit yet.
-					</span>
-				</p>
-				<p class="mt-3 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
-					For desktop-first apps, we’ll tell you exactly which parts are covered, which need a
-					native punch-through, and which can be funded as a sponsored feature — before you
-					commit, not after.
-				</p>
-			</div>
+<Section id="platform-support">
+	<div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
+		<div>
+			<SectionHeading
+				title="Platform support"
+				lead="macOS and Linux are in production. Windows is early production."
+			/>
+			<p class="mt-4 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
+				<span class="font-semibold text-ink">
+					If you need iOS and Android at parity today, we’re not the right fit yet.
+				</span>
+			</p>
+			<p class="mt-3 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
+				For desktop-first apps, we’ll tell you exactly which parts are covered, which need a
+				native punch-through, and which can be funded as a sponsored feature — before you
+				commit, not after.
+			</p>
+		</div>
 
-			<div class="overflow-hidden rounded-md border border-line bg-card">
-				{#each platforms as platform (platform.name)}
-					<div
-						class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 border-b border-line px-3.5 py-2 last:border-b-0 sm:grid-cols-3 sm:gap-3"
+		<div class="overflow-hidden rounded-md border border-line bg-card">
+			{#each platforms as platform (platform.name)}
+				<div
+					class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 border-b border-line px-3.5 py-2 last:border-b-0 sm:grid-cols-3 sm:gap-3"
+				>
+					<span class="text-[12.5px] font-semibold text-ink">{platform.name}</span>
+					<span class="text-[11px] text-ink-soft">{platform.backend}</span>
+					<span
+						class={cn(
+							'inline-flex w-fit items-center gap-1.5 justify-self-start rounded-sm border px-1.5 py-0.5 text-[10px]',
+							platform.status === 'Production'
+								? 'border-brand/25 bg-brand-soft text-brand-deep'
+								: 'border-line bg-paper-deep/60 text-ink-soft'
+						)}
 					>
-						<span class="text-[12.5px] font-semibold text-ink">{platform.name}</span>
-						<span class="font-mono text-[10.5px] text-ink-soft">{platform.backend}</span>
 						<span
 							class={cn(
-								'inline-flex w-fit items-center gap-1.5 justify-self-start rounded-sm border px-1.5 py-0.5 font-mono text-[9.5px]',
-								platform.status === 'Production'
-									? 'border-brand/25 bg-brand-soft text-brand-deep'
-									: 'border-line bg-paper-deep/60 text-ink-soft'
+								'size-1.5 rounded-full',
+								platform.status === 'Production' ? 'bg-brand' : 'bg-ink-soft/50'
 							)}
-						>
-							<span
-								class={cn(
-									'size-1.5 rounded-full',
-									platform.status === 'Production' ? 'bg-brand' : 'bg-ink-soft/50'
-								)}
-							></span>
-							{platform.status}
-						</span>
-					</div>
-				{/each}
-			</div>
+						></span>
+						{platform.status}
+					</span>
+				</div>
+			{/each}
 		</div>
 	</div>
-</section>
+</Section>
 
 <!-- How it works -->
 <Section id="how" tone="muted">
 	<SectionHeading
-		title="How a port"
-		titleAccent="runs."
-		lead="No big-bang rewrite. We prove the approach on your app first, then widen it."
+		title="Our porting process"
+		lead="We start with one screen, keep the rest native, and hand over signed builds, CI and documentation."
 	/>
 
 	<div class="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
 		{#each steps as step (step.number)}
 			<div class="flex flex-col bg-card p-6">
-				<span class="font-mono text-[11px] tracking-[0.06em] text-brand">{step.number}</span>
+				<span class="text-[11px] font-semibold text-brand">{step.number}</span>
 				<h3 class="mt-3 text-[1.15rem] font-display font-medium leading-snug text-ink">
 					{step.title}
 				</h3>
 				<p class="mt-2 text-[13px] leading-relaxed text-ink-soft">{step.body}</p>
 			</div>
 		{/each}
-	</div>
-
-	<div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
-		<div>
-			<p class="font-mono text-[10px] font-medium tracking-[0.04em] text-brand">Incremental by design</p>
-			<h3 class="mt-3 text-[1.5rem] font-display font-medium leading-snug text-ink">
-				Start with one screen. Keep the rest native.
-			</h3>
-			<p class="mt-3 text-[14px] leading-relaxed text-ink-soft">
-				SwiftCrossUI is designed to live inside an existing app. Port the settings screen, the welcome
-				flow or the licensing pane first. Keep AppKit, WinUI, UIKit or Compose for the views that need
-				them, and share the rest. You can measure the result before committing to more.
-			</p>
-		</div>
-
-		<div>
-			<p class="font-mono text-[10px] font-medium tracking-[0.04em] text-brand">What you get at the end</p>
-			<ul class="mt-3 space-y-2.5">
-				{#each ['Signed, installable builds for each target platform', 'A CI pipeline that produces them on every release', 'One UI codebase, with native punch-throughs documented', 'A handover session and a written integration guide', 'An optional support retainer with a named contact'] as item (item)}
-					<li class="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink-soft">
-						<Check class="mt-0.5 size-4 shrink-0 text-brand" weight="bold" aria-hidden="true" />
-						{item}
-					</li>
-				{/each}
-			</ul>
-		</div>
 	</div>
 </Section>
 
@@ -499,7 +454,7 @@
 	<SectionHeading
 		title="Ways to work"
 		titleAccent="together."
-		lead="Most teams start with an assessment, then a port. Fixed scope and price agreed in writing before any work starts; retainers and sponsored features are there once you’re shipping."
+		lead="Fixed scope and price agreed in writing before any work starts."
 	/>
 
 	<div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -515,7 +470,7 @@
 						<h3 class="text-[1.45rem] font-display font-medium leading-tight text-ink">
 							{engagement.name}
 						</h3>
-						<p class="mt-1.5 font-mono text-[10px] tracking-[0.06em] text-ink-soft">
+						<p class="mt-1.5 text-[10.5px] text-ink-soft">
 							{engagement.meta}
 						</p>
 					</div>
@@ -580,37 +535,40 @@
 </Section>
 
 <!-- Contact -->
-<section class="border-b border-line bg-paper-deep/45">
-	<div class="shell py-14 sm:py-20">
-		<div class="frame hard-shadow mx-auto max-w-[52rem] bg-card p-7 sm:p-10">
-			<h2
-				class="text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.6rem]"
+<Section id="contact">
+	<div class="frame hard-shadow mx-auto max-w-[52rem] bg-card p-7 sm:p-10">
+		<h2 class="text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.6rem]">
+			Tell us what you’re shipping.
+		</h2>
+		<p class="mt-4 max-w-[38rem] text-[15px] leading-relaxed text-ink-soft">
+			Send a short note with what the app does, where it runs today, where you want it to run, and
+			your rough timeline. You’ll get a reply from Rohan within two business days — even if the
+			answer is “not yet”.
+		</p>
+
+		<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+			<Button
+				href={`mailto:${site.contact}?subject=${subject}`}
+				size="lg"
+				class="h-11 gap-2 rounded-md bg-ink px-5 text-[13px] font-semibold text-paper hover:bg-ink/90"
 			>
-				Tell us what you’re shipping.
-			</h2>
-			<p class="mt-4 max-w-[38rem] text-[15px] leading-relaxed text-ink-soft">
-				Send a short note with what the app does, where it runs today, where you want it to run, and
-				your rough timeline. You’ll get a reply from Rohan within two business days — even if the
-				answer is “not yet”.
-			</p>
-
-			<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-				<Button
-					href={`mailto:${site.contact}?subject=${subject}`}
-					size="lg"
-					class="h-11 gap-2 rounded-md bg-ink px-5 text-[13px] font-semibold text-paper hover:bg-ink/90"
-				>
-					{site.contact}
-					<ArrowUpRight class="size-4" weight="bold" aria-hidden="true" />
-				</Button>
-				<p class="text-[12.5px] leading-relaxed text-ink-soft">
-					Based in Brisbane, Australia · AEST (UTC+10) · We work with teams worldwide.
-				</p>
-			</div>
-
-			<p class="mt-6 border-t border-line pt-4 text-[12.5px] leading-relaxed text-ink-soft">
-				Agency? We subcontract platform ports — you keep the client and the margin.
-			</p>
+				{site.contact}
+				<ArrowUpRight class="size-4" weight="bold" aria-hidden="true" />
+			</Button>
+			<Button
+				href={site.calendar}
+				target="_blank"
+				rel="noreferrer"
+				variant="outline"
+				size="lg"
+				class="h-11 gap-2 rounded-md border-line bg-transparent px-5 text-[13px] font-semibold text-ink shadow-none hover:bg-paper-deep"
+			>
+				Book a 20-minute intro
+				<ArrowUpRight class="size-3.5" weight="bold" aria-hidden="true" />
+			</Button>
 		</div>
+		<p class="mt-3 text-[12.5px] leading-relaxed text-ink-soft">
+			Based in Brisbane, Australia · AEST (UTC+10) · We work with teams worldwide.
+		</p>
 	</div>
-</section>
+</Section>
