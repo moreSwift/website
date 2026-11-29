@@ -35,7 +35,7 @@
 		</div>
 
 		<div class="flex flex-1 flex-col p-5">
-			<p class="font-mono text-[9px] uppercase tracking-[0.12em]">
+			<p class="text-[10px] font-medium">
 				<span class="text-brand">{video.tag}</span>
 				<span class="px-1.5 text-line">/</span>
 				<span class="text-ink-soft">{video.period}</span>

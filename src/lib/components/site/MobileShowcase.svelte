@@ -17,7 +17,7 @@
 				{#each platformPreviews as preview (preview.id)}
 					<Tabs.Trigger
 						value={preview.id}
-						class="h-7 rounded-[4px] border-0 px-2 font-mono text-[9px] tracking-[0.01em] text-ink-soft hover:text-ink data-active:bg-ink data-active:text-paper data-active:hover:text-paper! sm:px-3 sm:text-[10px]"
+						class="h-7 rounded-[4px] border-0 px-2 text-[9px] text-ink-soft hover:text-ink data-active:bg-ink data-active:text-paper data-active:hover:text-paper! sm:px-3 sm:text-[10px]"
 					>
 						{preview.label}
 					</Tabs.Trigger>

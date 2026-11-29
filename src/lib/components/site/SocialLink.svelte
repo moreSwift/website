@@ -28,7 +28,7 @@
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noreferrer' : undefined}
 	class={cn(
-		'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors',
+		'inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-[10px] font-semibold uppercase transition-colors',
 		tones[tone]
 	)}
 >

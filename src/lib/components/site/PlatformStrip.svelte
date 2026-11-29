@@ -18,7 +18,7 @@
 
 <div class="border-t border-line bg-paper-deep/35">
 	<div class="shell flex items-center gap-4 py-3 lg:hidden">
-		<span class="shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+		<span class="shrink-0 text-[10px] font-medium text-muted-foreground">
 			{label}
 		</span>
 		<div
@@ -38,7 +38,7 @@
 	</div>
 
 	<div class="shell hidden flex-wrap items-center gap-x-7 gap-y-3 py-4 lg:flex">
-		<span class="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+		<span class="text-[10px] font-medium text-muted-foreground">
 			{label}
 		</span>
 		{@render platformItems()}

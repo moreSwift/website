@@ -24,7 +24,7 @@
 				{#each desktopPreviews as preview (preview.id)}
 					<Tabs.Trigger
 						value={preview.id}
-						class="h-7 rounded-[4px] border-0 px-3 font-mono text-[10px] tracking-[0.01em] text-ink-soft hover:text-ink data-active:bg-ink data-active:text-paper data-active:hover:text-paper!"
+						class="h-7 rounded-[4px] border-0 px-3 text-[10px] text-ink-soft hover:text-ink data-active:bg-ink data-active:text-paper data-active:hover:text-paper!"
 					>
 						{preview.label}
 					</Tabs.Trigger>
@@ -37,7 +37,7 @@
 				{#each mobilePreviews as preview (preview.id)}
 					<Tabs.Trigger
 						value={preview.id}
-						class="h-7 rounded-[4px] border-0 px-3 font-mono text-[10px] tracking-[0.01em] text-ink-soft hover:text-ink data-active:bg-ink data-active:text-paper data-active:hover:text-paper!"
+						class="h-7 rounded-[4px] border-0 px-3 text-[10px] text-ink-soft hover:text-ink data-active:bg-ink data-active:text-paper data-active:hover:text-paper!"
 					>
 						{preview.label}
 					</Tabs.Trigger>
@@ -45,7 +45,7 @@
 			</Tabs.List>
 		</Tabs.Root>
 
-		<span class="font-mono text-[10px] text-ink-soft">MusicPlayerExample</span>
+		<span class="text-[10px] text-ink-soft">MusicPlayerExample</span>
 	</div>
 
 	<img
