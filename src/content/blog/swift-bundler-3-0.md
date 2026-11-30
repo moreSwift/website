@@ -1,88 +1,119 @@
 ---
-title: "Swift Bundler 3.0: ship Swift apps anywhere"
-description: "Four years after 2.0, Swift Bundler can build and package SwiftPM apps for macOS, iOS, tvOS, visionOS, Linux, Windows and Android — with native installers, hot reloading, and no Xcode project required."
-date: 2026-11-29
-tags: ["swift-bundler", "release"]
+title: "Swift Bundler 3.0: Ship Swift apps anywhere"
+description: "Four years after 2.0, Swift Bundler can build and package Swift apps for macOS, iOS, tvOS, visionOS, Linux, Windows and Android; with native installers, and hot reloading on macOS/Linux."
+date: 2026-11-30
+tags: ["swift-bundler", "releases"]
 author: "Rohan van Klinken"
-draft: true
 image: "/images/blog/swift-bundler-3.0-poster.png"
 ---
 
+Swift Bundler is a packaging tool for SwiftPM executables. It turns a SwiftPM project that you can run locally, into an app that you can ship users, regardless of the UI framework you choose to use.
 
+3.0 is the biggest release since the project began. Swift Bundler now targets **macOS, iOS, tvOS, visionOS, Linux, Windows and Android**, without requiring any platform-specific configuration.
 
+At the time of writing, 3.1.0 is the latest release. 3.0.0 and 3.1.0 were released in quick succession, with some features only getting enabled in 3.1.0 to avoid some pesky forwards compatibility issues regarding old development versions of the 3.0.0 CLI that some people still have installed.
 
-Swift Bundler is a build and packaging tool for SwiftPM executables. It is not a dependency manager, and it is not a UI framework. It takes the executable SwiftPM already builds and turns it into the thing users actually install: an `.app`, an `.msi`, an AppImage, an RPM, an APK — with signing where the platform supports it.
+## Installation
 
-3.0 is the biggest release since the project began. It has been four years since 2.0, and the scope has changed completely: Swift Bundler now targets **macOS, iOS, tvOS, visionOS, Linux, Windows and Android** from one `Bundler.toml`.
+All releases from 3.0 onwards have prebuilt installers attached, making installation easier than ever. We also host installation scripts that people can use to install Swift Bundler with one command.
 
-![Swift Bundler demo](/images/blog/swift-bundler-3.0-demo.gif)
-
-## Install
-
-macOS / Linux:
+### macOS / Linux
 
 ```sh
 curl -fsSL https://sbun.dev/install.sh | sh
 ```
 
-Windows:
+### Windows
 
 ```pwsh
 powershell -c "irm sbun.dev/install.ps1|iex"
 ```
 
-The CLI’s canonical name is now **`sbun`**. The old `swift-bundler` spelling still works. 3.1.0 is the current release; it adds `config_version`, and that is what the examples below use.
-
 ## Quick start
 
+Begin by creating an app from our SwiftCrossUI template and running it:
+
 ```sh
-sbun create HelloWorld --template SwiftUI
+sbun create HelloWorld --template SwiftCrossUI
 cd HelloWorld
 sbun run
+```
+
+To test you app on an iOS or Android device, list available destinations and then select one:
+
+```sh
+sbun device ls
+# Devices
+# * ...: Rohan's iPhone (iOS)
+# * ...: Rohan's Pixel 8a (Android)
+
+# Run your app. Substring matching on device/simulator names is supported
+sbun run --device "Pixel 8a"
+```
+
+Or on an iOS simulator/Android emulator:
+
+```sh
+sbun simulator ls
+sbun run --simulator "iPhone 16"
+sbun run --simulator "Pixel"
 ```
 
 When you are ready to ship:
 
 ```sh
-sbun bundle -p macOS
+# Bundle for host platform
+sbun bundle -c release
+# or with a specific bundler (e.g. the Windows MSI bundler)
+sbun bundle -c release --bundler windowsMSI
+
+# Bundle for Android
+sbun bundle -c release --platform android
+
+# Bundle for iOS
+sbun bundle -c release --platform iOS
 ```
-
-That produces a real app bundle, not just a binary. For other destinations:
-
-```sh
-sbun bundle -p windows   # .msi
-sbun bundle -p linux     # AppImage or RPM
-sbun bundle -p android   # .apk
-```
-
-You can also use Swift Bundler with any Swift UI framework — SwiftUI, AppKit, SwiftCrossUI, or your own. It is not tied to a particular UI layer.
 
 ## What’s new in 3.0
 
-### Seven destinations
+### Support for 6 new platforms
 
-3.0 adds **iOS, Windows, Linux and Android** to the existing Apple-platform support. Along with tvOS and visionOS, that is seven destinations from one configuration file.
+3.0 brings support for **iOS, tvOS, visionOS, Windows, Linux and Android**. It's now possible to build and ship native Swift apps to every major platform, with minimal configuration.
 
-### Prebuilt installers for Swift Bundler itself
+Swift Bundler now has bundlers for producing:
 
-Swift Bundler used to be a pain to install because it could take a while to build from source. Every release now ships prebuilt distributions for macOS, Linux and Windows, so installation is a single command.
+- `.app`s for Apple platforms (`darwinApp`)
+- RPMs for Red Hat based Linux distributions (`linuxRPM`)
+- AppImages for Linux (`linuxAppImage`)
+- loose directories for Linux (`linuxGeneric`)
+- MSIs for Windows (`windowsMSI`)
+- loose directories for Windows (`windowsGeneric`)
+- and APKs for Android (`androidAPK`)
+
+### New CLI name: `sbun`
+
+The canonical name for the Swift Bundler CLI is now `sbun`. The prebuilt installers all install an `sbun` alias. The existing `swift-bundler` spelling is still supported, but we encourage people to transition away from it. This change makes using Swift Bundler significantly more ergonomic.
+
+### Easier installation
+
+Each Swift Bundler release now comes with a set of prebuilt distributions and installers for macOS, Linux, and Windows. This significantly improves the installation experience, especially since Swift Bundler can take a while to build from source.
 
 ### Hot reloading on macOS and Linux
 
-3.0 introduces a new hot reloading system for macOS and Linux. It requires a UI framework that implements Swift Bundler’s hot reloading protocol; [SwiftCrossUI](https://swiftcrossui.dev) supports it out of the box.
+3.0.0 brings a new hot reloading system with support for macOS and Linux. This system requires a UI framework with support for Swift Bundler's hot reloading protocol. [SwiftCrossUI](https://swiftcrossui.dev) comes with support for that out of the box! See [SwiftCrossUI's hot reloading docs](https://docs.swiftcrossui.dev/documentation/swiftcrossui/hot-reloading) to get started.
 
-### A real configuration system
+### A powerful configuration system
 
-`Bundler.toml` now supports:
+Swift Bundler's configuration system is more powerful than it has ever been. `Bundler.toml` now supports:
 
 - `config_version`, so an older CLI can tell you exactly which version it needs
 - conditional overlays for platform-specific configuration
-- shared defaults with per-platform extensions
-- Windows application manifests and WiX installer elements
+- Windows application manifest and WiX project customization
 - Android permissions and SDK settings
-- Java/Kotlin source directories for Android targets
+- defining Java/Kotlin source directories for Android targets
+- and much more.
 
-A minimal config still only needs three properties:
+A minimal config still only needs three app properties:
 
 ```toml
 config_version = "3.1.0"
@@ -93,7 +124,7 @@ identifier = "dev.example.HelloWorld"
 version = "1.0.0"
 ```
 
-And a platform-specific overlay stays out of the way until it is needed:
+And platform-specific overlays stay out of the way until needed:
 
 ```toml
 [[apps.HelloWorld.overlays]]
@@ -107,89 +138,73 @@ plist.UISupportedInterfaceOrientations = [
 ]
 ```
 
+You can even adopt new configuration features without bumping your `config_version` (particularly important for libraries):
+
+```toml
+[[apps.HelloWorld.overlays]]
+required_config_version = "3.2.0"
+some_new_config_property = "my_value"
+```
+
+### Library configuration
+
+Libraries can now use `Bundler.toml` files to configure how Swift Bundler bundles apps that use their products. For example, libraries can use `Bundler.toml` to pull Java/Kotlin code into an app's build when targeting Android:
+
+```toml
+config_version = "3.1.0"
+
+[targets.AndroidBackend]
+android.kotlin_directory = "Kotlin"
+```
+
 ### Device and simulator management
 
-iOS and Android device handling is now unified:
+Along with iOS and Android bundling support, Swift Bundler 3.0 brings a unified set of commands for managing iOS/Android devices and simulators:
 
 ```sh
 sbun device ls
-sbun run --device "John Appleseed's iPhone"
+sbun run --device "Rohan's iPhone"
 sbun simulator ls
-sbun simulator boot "iPhone 17"
 sbun run --simulator "iPhone 17"
+sbun simulator boot "Pixel_8a"
 ```
-
-### Signing and native installers
-
-Swift Bundler can produce:
-
-- a signed `.app` for macOS, with Developer ID or ad-hoc signing
-- provisioning-profile-based builds for iOS, tvOS and visionOS
-- `.msi` and portable Windows builds, with Windows code signing
-- AppImage, RPM and portable Linux directories
-- `.apk` for Android
 
 ### Xcode is still supported
 
-If you want to use Xcode as your IDE, you can:
+If you still want to use Xcode as your IDE on macOS, you can:
 
 ```sh
 sbun generate-xcode-support
-open Package.swift
+open -a Xcode Package.swift
 ```
-
-Swift Bundler complements Xcode; it does not try to replace it for Apple-only GUI workflows.
-
-## Platform status
-
-Some of these destinations are newer than others. That is worth saying plainly.
-
-| Destination | Formats | Status |
-| --- | --- | --- |
-| macOS | `.app` | Production |
-| Linux | AppImage, RPM, portable directory | Production |
-| Windows | `.msi`, portable directory | New; expect rough edges |
-| iOS / tvOS / visionOS | `.app` | Supported; requires the Apple toolchain |
-| Android | `.apk` | New; active development |
-
-Known gaps:
-
-- Hot reloading is macOS and Linux only.
-- Linux RPM/AppImage signing is not supported yet.
-- App Store and Google Play Store shipping are not part of 3.0; they are next on the list.
-- Windows and Android are new. Expect rough edges, and please report them.
-
-## Who it’s for
-
-Swift Bundler is for people who:
-
-- build SwiftPM-first apps and want a real app bundle without maintaining an Xcode project
-- ship from CI and need repeatable packaging
-- target Linux, Windows or Android from a Swift codebase
-- build internal tools or cross-platform utilities where a web wrapper is the wrong trade-off
-
-It is probably **not** for you if you only build Apple-platform GUI apps inside Xcode and never need to package outside it. Xcode is still the better tool for that workflow, and Swift Bundler can generate Xcode support when you want both.
 
 ## In production
 
-Video Village’s plugin manager ships on Linux as a SwiftCrossUI app bundled by Swift Bundler. Their Windows consolidation is in progress.
+[Video Village](https://videovillage.com/)’s plugin manager ships on Linux as a SwiftCrossUI app bundled by Swift Bundler. We’re currently helping them replace their Electron-based Windows version with the SwiftCrossUI version. Many of 3.0’s features have been funded by Video Village (including the majority of our Linux and Windows bundling support).
 
-Other apps built with Swift Bundler include [Delta Client](https://github.com/stackotter/delta-client), [ModularMTL](https://github.com/JezewskiG/ModularMTL), and [AutoDock](https://github.com/ghall89/AutoDock). If you have shipped something with it, I would love to add it to the list.
+Other apps built with Swift Bundler include [Delta Client](https://github.com/stackotter/delta-client), [ModularMTL](https://github.com/JezewskiG/ModularMTL), and [AutoDock](https://github.com/ghall89/AutoDock). If you have shipped something with it, let us know on Discord or in a GitHub issue; we would love to add it to the list.
+
+## Known gaps
+
+Most known gaps in Swift Bundler have been documented as [GitHub issues](https://github.com/moreSwift/swift-bundler/issues). Here are the important ones to consider when thinking about Swift Bundler 3.0:
+
+- Hot reloading is limited to macOS and Linux.
+- Signing of Linux artifacts is not supported.
+- The App Store and the Google Play Store aren't officially supported (i.e. Swift Bundler can't produce IPAs or AABs yet).
 
 ## What’s next
 
-The next few things on the list:
+The next few improvements that we're working on are:
 
-- App Store and Google Play Store shipping
-- faster incremental hot reloading
-- an improved templating system
-- more Windows and Android testing
+- support for shipping to the App Store and the Google Play Store
+- improved hot reloading incremental build speeds
+- an improved templating system (which is [already in the works](https://github.com/moreSwift/swift-bundler/tree/stackotter/improved_templating))
 
-If you can test on Windows or Android, that is the most useful feedback right now. Reproducible bug reports are gold.
+We would love to see more people testing Swift Bundler on Windows and Android. Those are the platforms where we need the most feedback right now.
 
 ## Thanks
 
-3.0 includes work from a lot of people: bbrk24, MiaKoring, mba6comma1, furby-tm, ctreffs, gregcotten, JoshBashed, nhedger, GtechGovind, itjustcrashed, kabiroberai, 0xZaph, alessiodionisi, ghall89, TheConnorJohnson, and everyone else in the release notes. Thank you.
+Thank you to everyone who contributed to Swift Bundler 3.0: kabiroberai, furby-tm, JoshBashed, alessiodionisi, 0xZaph, ctreffs, gregcotten, bbrk24, MiaKoring, ghall89, mba6comma1, TheConnorJohnson, GtechGovind, nhedger, itjustcrashed, and furbytm.
 
 ## Links
 
@@ -199,5 +214,3 @@ If you can test on Windows or Android, that is the most useful feedback right no
 - [GitHub](https://github.com/moreSwift/swift-bundler)
 - [Discord](https://moreswift.dev/discord)
 - [Sponsor moreSwift](https://opencollective.com/moreswift)
-
-moreSwift is community funded. Sponsorship pays for maintenance, releases, and the time that goes into the unglamorous parts: signing, installers, platform quirks, and the bug reports that only show up on someone else’s machine.

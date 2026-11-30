@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { formatDate, tagLabel, tagUrl } from '$lib/blog/format';
 	import { site } from '$lib/site';
+	import ArrowRight from 'phosphor-svelte/lib/ArrowRight';
 	import type { PageData } from './$types';
+	import ArrowUpRight from 'phosphor-svelte/lib/ArrowUpRight';
+	import ArrowLeft from 'phosphor-svelte/lib/ArrowLeft';
 
 	let { data }: { data: PageData } = $props();
 
@@ -89,46 +92,17 @@
 				<p class="text-[12px] text-ink-soft">Questions or corrections?</p>
 				<a
 					href={site.discord}
-					class="mt-1 inline-block text-[14px] font-semibold text-ink underline-offset-4 hover:underline"
+					class="mt-1 text-[14px] font-semibold text-ink underline-offset-4 hover:underline flex gap-1 items-center"
 				>
-					Discuss this post on Discord
+					Discuss this post on Discord <ArrowRight class="size-3.5" />
 				</a>
 			</div>
 			<a
 				href="/blog"
-				class="text-[13px] font-medium text-ink-soft underline-offset-4 hover:text-ink hover:underline"
+				class="text-[13px] font-medium text-ink-soft underline-offset-4 hover:text-ink hover:underline flex gap-1 items-center"
 			>
-				All posts
+				Go to all posts <ArrowRight class="size-3.5" />
 			</a>
 		</div>
-
-		{#if data.prev || data.next}
-			<div
-				class={`mt-8 grid gap-4 border-t border-line pt-6 ${data.prev && data.next ? 'sm:grid-cols-2' : ''}`}
-			>
-				{#if data.prev}
-					<a
-						href={`/blog/${data.prev.slug}`}
-						class="group rounded-md border border-line bg-card p-4 transition-colors hover:border-ink/30"
-					>
-						<p class="text-[10px] font-medium text-ink-soft">Previous post</p>
-						<p class="mt-1 text-[14px] font-semibold leading-snug text-ink group-hover:text-brand">
-							{data.prev.title}
-						</p>
-					</a>
-				{/if}
-				{#if data.next}
-					<a
-						href={`/blog/${data.next.slug}`}
-						class="group rounded-md border border-line bg-card p-4 text-right transition-colors hover:border-ink/30"
-					>
-						<p class="text-[10px] font-medium text-ink-soft">Next post</p>
-						<p class="mt-1 text-[14px] font-semibold leading-snug text-ink group-hover:text-brand">
-							{data.next.title}
-						</p>
-					</a>
-				{/if}
-			</div>
-		{/if}
 	</div>
 </section>
