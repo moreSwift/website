@@ -50,7 +50,7 @@
 	<title>Blog — moreSwift</title>
 	<meta
 		name="description"
-		content="Releases, engineering notes, and the occasional look behind the tools at moreSwift."
+		content="Releases, engineering notes, and the occasional look behind the tools."
 	/>
 	<meta property="og:title" content="Blog — moreSwift" />
 	<meta
@@ -71,7 +71,7 @@
 					The moreSwift blog.
 				</h1>
 				<p class="prose-lead mt-5 max-w-[40rem]">
-					Releases, engineering notes, and the occasional look behind the tools.
+					This is where we publish engineering notes, release posts, and anything else moreSwift.
 				</p>
 			</div>
 

@@ -1,8 +1,8 @@
 ---
-title: "A place for the work behind the tools"
-description: "Why moreSwift is starting a blog, and what will show up here."
+title: "Welcome to the moreSwift blog"
+description: "Why we've started a blog, and a little about what we plan to post here."
 date: 2026-11-29
-tags: ["moreSwift", "engineering"]
+tags: ["meta"]
 author: "Rohan van Klinken"
 ---
 

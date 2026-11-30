@@ -23,7 +23,8 @@ const SHIKI_LANGS = [
 	'html',
 	'css',
 	'markdown',
-	'yaml'
+	'yaml',
+	'powershell'
 ] as const;
 
 function slugFromPath(file: string): string {
