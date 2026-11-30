@@ -172,3 +172,103 @@
 .animate-marquee {
 	animation: marquee 24s linear infinite;
 }
+
+@layer components {
+	.article {
+		@apply text-[16px] leading-[1.75] text-ink-soft;
+		overflow-wrap: anywhere;
+	}
+
+	.article > * + * {
+		@apply mt-5;
+	}
+
+	.article h2 {
+		@apply mt-12 font-display text-[1.9rem] font-semibold leading-tight tracking-[-0.02em] text-ink;
+	}
+
+	.article h3 {
+		@apply mt-8 font-display text-[1.4rem] font-semibold leading-tight text-ink;
+	}
+
+	.article h4 {
+		@apply mt-6 text-[1.1rem] font-semibold text-ink;
+	}
+
+	.article p {
+		@apply text-[16px] leading-[1.75];
+	}
+
+	.article a {
+		@apply font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand;
+	}
+
+	.article strong {
+		@apply font-semibold text-ink;
+	}
+
+	.article ul {
+		@apply list-disc space-y-2 pl-6;
+	}
+
+	.article ol {
+		@apply list-decimal space-y-2 pl-6;
+	}
+
+	.article li {
+		@apply pl-1 marker:text-brand;
+	}
+
+	.article blockquote {
+		@apply border-l-2 border-brand pl-5 italic text-ink;
+	}
+
+	.article code:not(pre code) {
+		@apply rounded bg-paper-deep px-1.5 py-0.5 font-mono text-[0.88em] text-ink;
+	}
+
+	.article pre {
+		@apply my-6 overflow-x-auto rounded-lg border border-ink/10 p-5 text-[13px] leading-relaxed;
+	}
+
+	.article pre.shiki {
+		background-color: #161310 !important;
+	}
+
+	.article pre code {
+		@apply font-mono;
+	}
+
+	.article img {
+		@apply my-6 max-w-full rounded-lg border border-line;
+	}
+
+	.article figure {
+		@apply my-6;
+	}
+
+	.article figcaption {
+		@apply mt-2 text-center text-[12px] text-ink-soft;
+	}
+
+	.article .table-scroll {
+		@apply my-6 overflow-x-auto;
+	}
+
+	.article table {
+		@apply my-0 w-full border-collapse text-[13.5px];
+	}
+
+	.article th,
+	.article td {
+		@apply border-b border-line px-3 py-2 text-left align-top;
+	}
+
+	.article th {
+		@apply font-semibold text-ink;
+	}
+
+	.article hr {
+		@apply my-10 border-line;
+	}
+}
