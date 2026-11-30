@@ -9,7 +9,10 @@
 	>
 		<p class="min-w-0 text-[14px]">
 			<span class="font-semibold decoration-brand/40 sm:hidden text-[13px]">
-				<a href={site.bundlerRelease} class="flex items-center gap-1 underline underline-offset-2">
+				<a
+					href={site.bundlerReleasePost}
+					class="flex items-center gap-1 underline underline-offset-2"
+				>
 					Swift Bundler 3.0 is out
 					<ArrowRight
 						class="size-3 transition-transform group-hover:translate-x-0.5"
@@ -24,12 +27,12 @@
 			</span>
 		</p>
 		<a
-			href={site.bundlerRelease}
+			href={site.bundlerReleasePost}
 			target="_blank"
 			rel="noreferrer"
 			class="group hidden shrink-0 items-center gap-1 text-[14px] text-brand-deep hover:text-ink sm:inline-flex"
 		>
-			Release notes
+			Read announcement
 			<ArrowRight
 				class="size-3 transition-transform group-hover:translate-x-0.5"
 				weight="bold"
