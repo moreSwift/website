@@ -409,14 +409,20 @@
 						class={cn(
 							'inline-flex w-fit items-center gap-1.5 justify-self-start rounded-sm border px-1.5 py-0.5 text-[10px]',
 							platform.status === 'Production'
-								? 'border-brand/25 bg-brand-soft text-brand-deep'
-								: 'border-line bg-paper-deep/60 text-ink-soft'
+								? 'border-green-700/20 bg-green-50 text-green-800'
+								: platform.status === 'Early production'
+									? 'border-yellow-700/25 bg-yellow-50 text-yellow-800'
+									: 'border-line bg-paper-deep/60 text-ink-soft'
 						)}
 					>
 						<span
 							class={cn(
 								'size-1.5 rounded-full',
-								platform.status === 'Production' ? 'bg-brand' : 'bg-ink-soft/50'
+								platform.status === 'Production'
+									? 'bg-green-600'
+									: platform.status === 'Early production'
+										? 'bg-yellow-500'
+										: 'bg-ink-soft/50'
 							)}
 						></span>
 						{platform.status}
