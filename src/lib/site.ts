@@ -1,5 +1,6 @@
 export const site = {
 	name: 'moreSwift',
+	url: 'https://moreswift.dev',
 	tagline: 'Native Swift apps, everywhere.',
 	description:
 		'moreSwift builds open-source tools that let you write one Swift codebase and ship it natively to macOS, Windows, Linux, iOS and Android.',
@@ -19,9 +20,7 @@ export const site = {
 
 export const nav = [
 	{ label: 'Projects', href: '/#projects' },
-	{ label: 'Principles', href: '/#principles' },
-	{ label: 'Videos', href: '/#videos' },
-	{ label: 'Community', href: '/#community' },
+	{ label: 'Blog', href: '/blog' },
 	{ label: 'For companies', href: '/for-companies' },
 	{ label: 'Sponsor', href: site.sponsor }
 ] as const;

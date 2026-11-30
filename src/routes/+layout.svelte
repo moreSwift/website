@@ -10,6 +10,7 @@
 <svelte:head>
 	<title>moreSwift — Native Swift apps, everywhere</title>
 	<meta name="description" content={site.description} />
+	<link rel="alternate" type="application/rss+xml" title="moreSwift blog" href="/blog/rss.xml" />
 	<meta property="og:title" content="moreSwift — Native Swift apps, everywhere" />
 	<meta property="og:description" content={site.description} />
 	<meta property="og:type" content="website" />

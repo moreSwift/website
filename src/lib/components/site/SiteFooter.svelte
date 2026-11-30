@@ -24,6 +24,7 @@
 				{ label: 'SwiftCrossUI docs', href: site.docsCrossUI },
 				{ label: 'Swift Bundler docs', href: site.docsBundler },
 				{ label: 'Quick start', href: site.quickStart },
+				{ label: 'Blog', href: '/blog' },
 				{ label: 'For companies', href: '/for-companies' },
 				{ label: 'Videos', href: '/#videos' },
 				{ label: 'YouTube', href: site.youtube }
