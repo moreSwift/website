@@ -6,8 +6,13 @@ tags: ["meta"]
 author: "Rohan van Klinken"
 ---
 
-We build open-source tools that let people write native apps in Swift and ship them to every major platform. Most of that work happens in public: commits, issues, release notes. A blog is a better place for the parts that don’t fit in a changelog.
+The moreSwift blog will act as a home for all of the writing that we do about our projects, and the cross-platform Swift ecosystem in general.
 
-Here you’ll find release stories, engineering notes, and what we learn from people shipping real apps. Some posts will be about one project; others will span Swift Bundler and SwiftCrossUI. They all live here so the archive stays in one place.
+I can’t promise frequent posts, but when we do post, you can expect to find:
 
-The project sites will keep the release notes, documentation and installation instructions. When there’s a story behind a release, it will be here.
+- announcements
+- engineering notes
+- case studies
+- and more.
+
+If you're particularly keen on moreSwift, consider adding our [Atom feed](http://localhost:5175/blog/rss.xml) to your favorite reader!

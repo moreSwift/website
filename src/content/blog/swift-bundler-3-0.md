@@ -9,9 +9,9 @@ image: "/images/blog/swift-bundler-3.0-poster.png"
 
 Swift Bundler is a packaging tool for SwiftPM executables. It turns a SwiftPM project that you can run locally, into an app that you can ship users, regardless of the UI framework you choose to use.
 
-3.0 is the biggest release since the project began. Swift Bundler now targets **macOS, iOS, tvOS, visionOS, Linux, Windows and Android**, without requiring any platform-specific configuration.
+Swift Bundler 3.0 is the biggest release since the project began. Swift Bundler now supports **macOS, iOS, tvOS, visionOS, Linux, Windows and Android**, without requiring any platform-specific configuration.
 
-At the time of writing, 3.1.0 is the latest release. 3.0.0 and 3.1.0 were released in quick succession, with some features only getting enabled in 3.1.0 to avoid some pesky forwards compatibility issues regarding old development versions of the 3.0.0 CLI that some people still have installed.
+Note: At the time of writing, 3.1.0 is the latest release. 3.0.0 and 3.1.0 were released in quick succession, with some features only getting enabled in 3.1.0 to avoid some pesky forwards compatibility issues regarding old development versions of the 3.0.0 CLI that some people still have installed.
 
 ## Installation
 
@@ -169,28 +169,19 @@ sbun run --simulator "iPhone 17"
 sbun simulator boot "Pixel_8a"
 ```
 
-### Xcode is still supported
-
-If you still want to use Xcode as your IDE on macOS, you can:
-
-```sh
-sbun generate-xcode-support
-open -a Xcode Package.swift
-```
-
 ## In production
 
-[Video Village](https://videovillage.com/)’s plugin manager ships on Linux as a SwiftCrossUI app bundled by Swift Bundler. We’re currently helping them replace their Electron-based Windows version with the SwiftCrossUI version. Many of 3.0’s features have been funded by Video Village (including the majority of our Linux and Windows bundling support).
+The Linux version of [Video Village](https://videovillage.com/)’s plugin manager is a SwiftCrossUI app bundled by Swift Bundler. We built all of the SwiftCrossUI and Swift Bundler features that they needed to make the port happen. We’re currently also helping them replace their Electron-based Windows version with the SwiftCrossUI version. Many of 3.0’s features have been funded by Video Village (including the majority of our Linux and Windows bundling support).
 
 Other apps built with Swift Bundler include [Delta Client](https://github.com/stackotter/delta-client), [ModularMTL](https://github.com/JezewskiG/ModularMTL), and [AutoDock](https://github.com/ghall89/AutoDock). If you have shipped something with it, let us know on Discord or in a GitHub issue; we would love to add it to the list.
 
-## Known gaps
+## Gaps
 
 Most known gaps in Swift Bundler have been documented as [GitHub issues](https://github.com/moreSwift/swift-bundler/issues). Here are the important ones to consider when thinking about Swift Bundler 3.0:
 
 - Hot reloading is limited to macOS and Linux.
 - Signing of Linux artifacts is not supported.
-- The App Store and the Google Play Store aren't officially supported (i.e. Swift Bundler can't produce IPAs or AABs yet).
+- Shipping to the App Store or the Google Play Store isn't officially supported; Swift Bundler can't produce IPAs or AABs yet.
 
 ## What’s next
 

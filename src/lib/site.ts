@@ -15,7 +15,8 @@ export const site = {
 	docsCrossUI: 'https://docs.swiftcrossui.dev',
 	docsBundler: 'https://swiftbundler.dev/documentation/swift-bundler',
 	quickStart: 'https://docs.swiftcrossui.dev/tutorials/swiftcrossui/quick-start',
-	bundlerRelease: 'https://github.com/moreSwift/swift-bundler/releases/tag/v3.0.0'
+	bundlerRelease: 'https://github.com/moreSwift/swift-bundler/releases/tag/v3.0.0',
+	bundlerReleasePost: '/blog/swift-bundler-3-0'
 } as const;
 
 export const nav = [
