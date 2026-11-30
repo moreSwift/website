@@ -14,32 +14,31 @@
 
 	const problems = [
 		{
-			title: 'Every feature is built twice',
-			body: 'Two teams, two bug backlogs, two design systems. The cost isn’t the first port — it’s every release after it.'
+			title: 'Rewrites add permanent overhead',
+			body: "Multiple teams, multiple bug backlogs, multiple design systems. The costs don't end when you launch a rewrite."
 		},
 		{
-			title: 'The gap widens with every release',
-			body: 'While the second platform waits, its backlog grows. By the time it ships, the first platform has moved on.'
+			title: 'Rewrites drift apart',
+			body: 'As your app grows, your rewrites drift apart, and take more effort to reconcile.'
 		},
 		{
-			title: 'A web wrapper is a compromise your users can feel',
-			body: 'Latency, text editing, colour, menus, file dialogs, plugin and host integration. For pro tools, “good enough” is usually the thing customers switch away from.'
+			title: 'Web wrappers are a compromise your users can feel',
+			body: 'Long start times and increased latency lose users to native competitors.'
 		}
 	];
 
 	const engagements = [
 		{
-			name: 'Port assessment',
+			name: 'Paid assessment',
 			price: 'from $2,000',
 			meta: 'Fixed fee · 5 working days',
 			description:
-				'A written assessment of what a Windows and/or Linux build of your app would take.',
+				'We produce a written assessment of what a Windows and/or Linux port of your app would involve.',
 			includes: [
 				'Codebase and dependency review',
-				'Platform and feature gap analysis',
 				'Phased plan with risks and effort',
 				'Fixed-scope quote for the port',
-				'Optional proof of concept of one screen'
+				'Proof of concept of one screen'
 			],
 			cta: 'Request an assessment',
 			featured: false
@@ -49,13 +48,12 @@
 			price: 'from $15,000',
 			meta: 'Fixed scope · 4–8 weeks',
 			description:
-				'We do the port with you or for you: native Windows and Linux builds from your existing SwiftUI-style code, with native punch-throughs where needed.',
+				'We port your app for you, or with you. You get native Windows and/or Linux builds from your existing SwiftUI app, with platform-specific view implementations where required.',
 			includes: [
-				'One UI codebase, native widgets',
-				'Signed installers (.msi, .rpm, AppImage)',
-				'CI, packaging and release setup',
-				'Native components for the hard parts',
-				'Handover, documentation and pairing'
+				'Unified cross-platform codebase',
+				'Native installers (.msi, .rpm, AppImage)',
+				'CI and release workflows',
+				'Handover and documentation'
 			],
 			cta: 'Scope a port',
 			featured: true
@@ -65,11 +63,10 @@
 			price: 'from $750/mo',
 			meta: 'Monthly · cancel anytime',
 			description:
-				'Keep a direct line to the people who maintain the framework and the bundler. For teams shipping on moreSwift.',
+				'Keep a direct line to the people who maintain our cross-platform development tools. For teams shipping on moreSwift.',
 			includes: [
 				'Guaranteed response times',
 				'Priority fixes and regressions',
-				'Monthly roadmap and release call',
 				'Compatibility and upgrade guidance',
 				'Invoiceable, with a named contact'
 			],
@@ -81,13 +78,12 @@
 			price: 'from $2,000',
 			meta: 'Per feature · stays open source',
 			description:
-				'Need a missing feature before you can adopt? Fund it. It lands in the open source, and everyone benefits.',
+				"Fund a missing feature you need. The feature gets open sourced, so you don't pay for its maintenance, and everyone benefits.",
 			includes: [
 				'Scoped and quoted up front',
 				'You set the acceptance criteria',
 				'Priority delivery',
-				'Credit in the release notes (optional)',
-				'No proprietary fork'
+				'Credit in the release notes (optional)'
 			],
 			cta: 'Fund a feature',
 			featured: false
@@ -97,23 +93,23 @@
 	const steps = [
 		{
 			number: '01',
-			title: 'A 20-minute call',
-			body: 'What you ship, where it runs today, where you want it to run, and what’s blocking you. No deck, no pressure.'
+			title: '20-minute intro call',
+			body: 'We learn about your app, where you want it to run, and what’s blocking you. You come away knowing what moreSwift can provide.'
 		},
 		{
 			number: '02',
-			title: 'A paid assessment',
-			body: 'One week. We read the code, test the gaps, and give you a plan with a fixed price. You keep the document either way.'
+			title: 'Paid assessment',
+			body: 'One week. We read your code, port one screen to demonstrate viability, and give you a plan with a fixed price. The assessment carries no obligations on your side.'
 		},
 		{
 			number: '03',
 			title: 'The port',
-			body: 'Four to eight weeks, fixed scope, weekly demos. We start with the smallest thing that proves the approach on your app.'
+			body: "4+ weeks, with weekly demos. We start by porting the UI and then fill in system integrations or missing Apple frameworks once you're happy."
 		},
 		{
 			number: '04',
 			title: 'Handover',
-			body: 'Signed builds, CI, docs, and a pairing session with your team. A retainer is optional, not a lock-in.'
+			body: 'We set up CI, docs, and a handover session with your team. A retainer is optional.'
 		}
 	];
 
@@ -127,28 +123,28 @@
 
 	const faqs = [
 		{
-			q: 'Do we have to rewrite our app?',
-			a: 'No. The usual starting point is one self-contained area — settings, onboarding, licensing, account management — or a new platform build. You can keep native AppKit, WinUI, UIKit or Compose components wherever the design or performance demands it, and host SwiftCrossUI views inside an existing app (or the other way around). Pro tools usually keep the editor or canvas native and share the shell.'
+			q: 'Are moreSwift ports rewrites?',
+			a: 'No. We update your existing SwiftUI codebase to use SwiftCrossUI. Your developers get to keep using the API they love, with minimal platform-specific code. Pro tools usually keep the editor or canvas native and share the rest between platforms.'
 		},
 		{
 			q: 'What happens if moreSwift disappears?',
-			a: 'SwiftCrossUI is MIT licensed and Swift Bundler is Apache 2.0. The complete source is public, so you can fork and maintain it without our permission. We can also put a support and handover agreement in place before the port starts, so continuity is a contract term rather than a hope.'
+			a: 'SwiftCrossUI is MIT licensed and Swift Bundler is Apache 2.0. The complete source is public, so anyone can fork and maintain it. We can also provide support agreements to ensure ongoing support after a port.'
 		},
 		{
 			q: 'Can we use this commercially?',
-			a: 'Yes. There are no royalties, seat fees or attribution requirements beyond the standard licence terms. You can ship closed-source commercial apps. If you need a support SLA, a security questionnaire answered, or an invoice, that is what the retainer is for.'
+			a: 'Yes. Our projects all use FOSS licenses. If you need a support SLA, we provide retainers.'
 		},
 		{
 			q: 'What about accessibility, signing and auto-updates?',
-			a: 'Signing, notarisation and native installer generation are handled by Swift Bundler. Accessibility and a few platform-specific behaviours still have gaps on some backends. Those gaps are known, documented, and can be funded as a sponsored feature if they block you. We would rather show you the matrix than oversell it.'
+			a: 'Signing and native installer generation are handled by Swift Bundler. Accessibility and a few platform-specific behaviours still have gaps in SwiftCrossUI. Gaps can be funded as a sponsored feature if they block you.'
 		},
 		{
 			q: 'What does the paid assessment include?',
-			a: 'One week, fixed fee. You get a written plan, a fixed quote for the port, and you keep the document whether or not you proceed. Assessments usually start within two weeks.'
+			a: 'We read your codebase, and mock up one screen in SwiftCrossUI as a proof of concept. You get a written plan, and a fixed quote for the port.'
 		},
 		{
-			q: 'Do you work with agencies?',
-			a: 'Yes. If a client asks you for a Windows, Linux or Android build and you would rather not staff it, we can work as your subcontractor. You keep the client and the margin; we do the port and stay in the background.'
+			q: 'Does moreSwift work with agencies?',
+			a: 'Yes. If your client needs a Windows, Linux or Android build, we can work as your subcontractor. You handle Apple platforms using SwiftCrossUI and we do the rest. Contact us for an SLA to get guaranteed response times.'
 		}
 	];
 
@@ -186,9 +182,9 @@
 			</h1>
 
 			<p class="prose-lead mt-6 max-w-[34rem]">
-				moreSwift builds the open-source tooling that takes an Apple-first Swift codebase to Windows
-				and Linux — native widgets, native installers, one UI codebase. We can do the port with you, or
-				for you.
+				moreSwift builds open-source tooling that brings your Apple-first Swift apps to Windows and
+				Linux. We can do the port for you, or with you. Ported apps preserve native behavior on
+				Apple platforms.
 			</p>
 
 			<div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -223,12 +219,11 @@
 				</a>
 			</p>
 
-			<p class="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-relaxed text-ink-soft">
-				<span class="inline-flex items-center gap-1.5">
-					<Check class="size-3.5 text-brand" weight="bold" aria-hidden="true" />
-					Used in production by Video Village
-				</span>
-				<span class="text-line">·</span>
+			<p
+				class="mt-6 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] leading-relaxed text-ink-soft"
+			>
+				<span class="inline-flex items-center gap-1.5"> Used in production by Video Village</span>
+				<span class="">·</span>
 				<span>MIT &amp; Apache 2.0</span>
 			</p>
 		</div>
@@ -279,7 +274,7 @@
 			</div>
 
 			<p class="mt-4 text-center text-[12px] leading-relaxed text-ink-soft">
-				One Swift codebase. AppKit on macOS, WinUI 3 on Windows.
+				SwiftCrossUI's MusicPlayerExample. One Swift codebase. AppKit on macOS, WinUI 3 on Windows.
 			</p>
 		</div>
 	</div>
@@ -290,7 +285,7 @@
 	<SectionHeading
 		title="The second codebase"
 		titleAccent="is the expensive one."
-		lead="A second codebase isn’t a one-off port cost. It’s a permanent tax on every release."
+		lead="Maintaining multiple native rewrites permanently increases overheads. Web wrappers hurt customer satisfaction."
 	/>
 
 	<div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -322,7 +317,7 @@
 				</div>
 				<div>
 					<p class="font-display text-[2rem] leading-none text-brand">7</p>
-					<p class="mt-1.5 text-[10.5px] text-ink-soft">Build targets</p>
+					<p class="mt-1.5 text-[10.5px] text-ink-soft">Platforms</p>
 				</div>
 			</div>
 
@@ -351,29 +346,31 @@
 
 		<div class="frame border-brand/20 bg-card p-6 sm:p-7">
 			<p class="text-[11px] font-medium text-brand">Case study</p>
-			<h3 class="mt-3 text-[1.35rem] font-display font-medium text-ink">
-				Video Village Plugins
-			</h3>
+			<h3 class="mt-3 text-[1.35rem] font-display font-medium text-ink">Video Village Plugins</h3>
 			<p class="mt-2 text-[13px] leading-relaxed text-ink-soft">
-				Video Village’s native desktop app for installing, licensing and managing their visual effects plugins.
+				Video Village Plugins is Video Village’s native desktop app for installing their visual
+				effects plugins. We ported their Mac version to Linux, and are in the process of replacing
+				their Electron-based Windows app with that port.
 			</p>
 
-			<dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2.5 border-t border-brand/20 pt-4 text-[12px]">
+			<dl
+				class="mt-5 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2.5 border-t border-brand/20 pt-4 text-[12px]"
+			>
 				<div class="contents">
-					<dt class="text-ink-soft">Platform</dt>
-					<dd class="text-ink">Linux → Windows</dd>
+					<dt class="text-ink-soft">Platforms</dt>
+					<dd class="text-ink">Linux & Windows</dd>
 				</div>
 				<div class="contents">
 					<dt class="text-ink-soft">UI</dt>
-					<dd class="text-ink">SwiftCrossUI · GTK 4 / WinUI 3</dd>
+					<dd class="text-ink">SwiftCrossUI (Gtk 3 / WinUI 3)</dd>
 				</div>
 				<div class="contents">
 					<dt class="text-ink-soft">Distribution</dt>
-					<dd class="text-ink">Swift Bundler · signed installers</dd>
+					<dd class="text-ink">Swift Bundler</dd>
 				</div>
 				<div class="contents">
 					<dt class="text-ink-soft">Status</dt>
-					<dd class="text-brand">Linux shipped · Windows in progress</dd>
+					<dd class="text-ink">Linux shipped, Windows in progress</dd>
 				</div>
 			</dl>
 		</div>
@@ -386,17 +383,18 @@
 		<div>
 			<SectionHeading
 				title="Platform support"
-				lead="macOS and Linux are in production. Windows is early production."
+				lead="macOS and Linux support is in production. Windows is early production."
 			/>
+			<p class="mt-3 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
+				For desktop-first apps, we’ll tell you exactly which parts SwiftCrossUI and Swift Bundler
+				cover, which parts need separate native implementations, and which parts can be funded as
+				sponsored features.
+			</p>
 			<p class="mt-4 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
 				<span class="font-semibold text-ink">
-					If you need iOS and Android at parity today, we’re not the right fit yet.
+					If you need to port from iOS to Android, we’re not the right fit yet. But we're always
+					happy to make things happen given enough time.
 				</span>
-			</p>
-			<p class="mt-3 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
-				For desktop-first apps, we’ll tell you exactly which parts are covered, which need a
-				native punch-through, and which can be funded as a sponsored feature — before you
-				commit, not after.
 			</p>
 		</div>
 
@@ -433,10 +431,12 @@
 <Section id="how" tone="muted">
 	<SectionHeading
 		title="Our porting process"
-		lead="We start with one screen, keep the rest native, and hand over signed builds, CI and documentation."
+		lead="We are transparent throughout the porting process. You're in control the whole time."
 	/>
 
-	<div class="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4">
+	<div
+		class="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-4"
+	>
 		{#each steps as step (step.number)}
 			<div class="flex flex-col bg-card p-6">
 				<span class="text-[11px] font-semibold text-brand">{step.number}</span>
@@ -500,8 +500,8 @@
 	</div>
 
 	<p class="mt-6 text-[12.5px] leading-relaxed text-ink-soft">
-		Prices are in USD and exclude applicable taxes. Larger scopes, source-available licensing and
-		multi-year support agreements are available on request.
+		Prices are in USD and exclude applicable taxes. Larger scopes and multi-year support agreements
+		are available on request.
 	</p>
 </Section>
 
@@ -537,13 +537,14 @@
 <!-- Contact -->
 <Section id="contact">
 	<div class="frame hard-shadow mx-auto max-w-[52rem] bg-card p-7 sm:p-10">
-		<h2 class="text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.6rem]">
+		<h2
+			class="text-[2rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[2.6rem]"
+		>
 			Tell us what you’re shipping.
 		</h2>
 		<p class="mt-4 max-w-[38rem] text-[15px] leading-relaxed text-ink-soft">
 			Send a short note with what the app does, where it runs today, where you want it to run, and
-			your rough timeline. You’ll get a reply from Rohan within two business days — even if the
-			answer is “not yet”.
+			your rough timeline. You’ll get a reply from Rohan within two business days.
 		</p>
 
 		<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
