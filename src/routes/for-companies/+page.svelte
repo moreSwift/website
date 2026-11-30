@@ -46,7 +46,7 @@
 		{
 			name: 'Port engagement',
 			price: 'from $15,000',
-			meta: 'Fixed scope · 4–8 weeks',
+			meta: 'Fixed scope · 4+ weeks',
 			description:
 				'We port your app for you, or with you. You get native Windows and/or Linux builds from your existing SwiftUI app, with platform-specific view implementations where required.',
 			includes: [
@@ -63,7 +63,7 @@
 			price: 'from $750/mo',
 			meta: 'Monthly · cancel anytime',
 			description:
-				'Keep a direct line to the people who maintain our cross-platform development tools. For teams shipping on moreSwift.',
+				'Keep a direct line to us. Recommended for teams shipping with moreSwift in production.',
 			includes: [
 				'Guaranteed response times',
 				'Priority fixes and regressions',
@@ -94,7 +94,7 @@
 		{
 			number: '01',
 			title: '20-minute intro call',
-			body: 'We learn about your app, where you want it to run, and what’s blocking you. You come away knowing what moreSwift can provide.'
+			body: 'We learn about your app, and where you want it to run. You come away knowing what moreSwift can provide.'
 		},
 		{
 			number: '02',
@@ -104,7 +104,7 @@
 		{
 			number: '03',
 			title: 'The port',
-			body: "4+ weeks, with weekly demos. We start by porting the UI and then fill in system integrations or missing Apple frameworks once you're happy."
+			body: "4+ weeks, with weekly demos. We start by porting the UI and once you're happy with it, we fill in system integrations or missing Apple frameworks."
 		},
 		{
 			number: '04',
