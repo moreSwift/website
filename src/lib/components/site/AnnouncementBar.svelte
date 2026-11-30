@@ -28,8 +28,6 @@
 		</p>
 		<a
 			href={site.bundlerReleasePost}
-			target="_blank"
-			rel="noreferrer"
 			class="group hidden shrink-0 items-center gap-1 text-[14px] text-brand-deep hover:text-ink sm:inline-flex"
 		>
 			Read announcement
