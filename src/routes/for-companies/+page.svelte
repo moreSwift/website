@@ -304,7 +304,7 @@
 <Section id="proof" tone="muted">
 	<div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
 		<div>
-			<SectionHeading title="Trusted in" titleAccent="production." />
+			<SectionHeading title="Trusted in production." />
 
 			<div class="mt-8 grid grid-cols-3 gap-6 border-t border-brand/20 pt-6">
 				<div>
@@ -382,7 +382,7 @@
 	<div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
 		<div>
 			<SectionHeading
-				title="Platform support"
+				title="Platform support."
 				lead="macOS and Linux support is in production. Windows is early production."
 			/>
 			<p class="mt-3 max-w-[36rem] text-[14px] leading-relaxed text-ink-soft">
@@ -513,7 +513,7 @@
 
 <!-- FAQ -->
 <Section id="faq" tone="muted">
-	<SectionHeading title="Common" titleAccent="questions." />
+	<SectionHeading title="Common questions." />
 
 	<div class="mt-8 border-t border-line">
 		{#each faqs as faq (faq.q)}
