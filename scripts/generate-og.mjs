@@ -6,10 +6,23 @@ import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const templatePath = join(root, 'scripts', 'og', 'index.html');
-const outputPath = process.argv[2]
-	? resolve(process.cwd(), process.argv[2])
-	: join(root, 'static', 'og.png');
+
+const jobs = [
+	{
+		name: 'site preview',
+		source: join(root, 'scripts', 'og', 'index.html'),
+		output: join(root, 'static', 'og.png'),
+		width: 1200,
+		height: 630
+	},
+	{
+		name: 'Swift Bundler 3.0 post preview',
+		source: join(root, 'scripts', 'og', 'swift-bundler-3-0.svg'),
+		output: join(root, 'static', 'images', 'blog', 'swift-bundler-3.0-poster.png'),
+		width: 1200,
+		height: 675
+	}
+];
 
 const mimeTypes = {
 	'.css': 'text/css; charset=utf-8',
@@ -99,12 +112,64 @@ async function startServer(server) {
 	return address.port;
 }
 
-async function main() {
-	if (!existsSync(templatePath)) {
-		throw new Error(`Open Graph template not found at ${relative(root, templatePath)}`);
+function resolveJobs(filter) {
+	if (!filter) return jobs;
+
+	const needle = filter.toLowerCase();
+	const matched = jobs.filter(
+		(job) =>
+			job.name.toLowerCase().includes(needle) ||
+			relative(root, job.output).toLowerCase().includes(needle) ||
+			relative(root, job.source).toLowerCase().includes(needle)
+	);
+
+	if (matched.length === 0) {
+		throw new Error(
+			`No Open Graph targets matched "${filter}". Available targets: ${jobs
+				.map((job) => relative(root, job.output))
+				.join(', ')}`
+		);
 	}
 
-	mkdirSync(dirname(outputPath), { recursive: true });
+	return matched;
+}
+
+async function renderJob(browser, port, job) {
+	if (!existsSync(job.source)) {
+		throw new Error(`Open Graph template not found at ${relative(root, job.source)}`);
+	}
+
+	mkdirSync(dirname(job.output), { recursive: true });
+
+	const page = await browser.newPage();
+
+	try {
+		await page.setViewport({
+			width: job.width,
+			height: job.height,
+			deviceScaleFactor: 1
+		});
+
+		const sourceUrl = `http://127.0.0.1:${port}/${relative(root, job.source).split(sep).join('/')}`;
+		await page.goto(sourceUrl, { waitUntil: 'networkidle0' });
+
+		await page.evaluate(async () => {
+			await document.fonts.ready;
+			await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
+		});
+
+		// Give the browser one last frame to paint after fonts and images settle.
+		await new Promise((resolveTimeout) => setTimeout(resolveTimeout, 150));
+
+		await page.screenshot({ path: job.output, type: 'png' });
+		console.log(`Wrote ${relative(root, job.output)}`);
+	} finally {
+		await page.close();
+	}
+}
+
+async function main() {
+	const selectedJobs = resolveJobs(process.argv[2]);
 
 	const server = createStaticServer();
 	const port = await startServer(server);
@@ -117,22 +182,9 @@ async function main() {
 			args: ['--hide-scrollbars', '--disable-gpu']
 		});
 
-		const page = await browser.newPage();
-		await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-		await page.goto(`http://127.0.0.1:${port}/scripts/og/index.html`, {
-			waitUntil: 'networkidle0'
-		});
-
-		await page.evaluate(async () => {
-			await document.fonts.ready;
-			await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
-		});
-
-		// Give the browser one last frame to paint after fonts and images settle.
-		await new Promise((resolveTimeout) => setTimeout(resolveTimeout, 150));
-
-		await page.screenshot({ path: outputPath, type: 'png' });
-		console.log(`Wrote ${relative(root, outputPath)}`);
+		for (const job of selectedJobs) {
+			await renderJob(browser, port, job);
+		}
 	} finally {
 		await browser?.close();
 		await new Promise((resolveClose) => server.close(resolveClose));

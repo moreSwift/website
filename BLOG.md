@@ -67,6 +67,10 @@ Put post images in `static/images/blog/` and reference them with an absolute pat
 
 The article styles make images full-width, rounded and bordered.
 
+Post preview images can be generated from an SVG source in `scripts/og/`. Add the target to
+`scripts/generate-og.mjs`, then run `bun run og`. The Swift Bundler 3.0 preview is rendered from
+`scripts/og/swift-bundler-3-0.svg`.
+
 ## Code blocks
 
 Fenced code blocks are highlighted with Shiki. Loaded languages:

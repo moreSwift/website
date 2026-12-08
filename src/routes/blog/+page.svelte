@@ -3,6 +3,7 @@
 	import Section from '$lib/components/site/Section.svelte';
 	import PostList from '$lib/components/blog/PostList.svelte';
 	import { tagUrl } from '$lib/blog/format';
+	import { site } from '$lib/site';
 	import Check from 'phosphor-svelte/lib/Check';
 	import Copy from 'phosphor-svelte/lib/Copy';
 	import type { PageData } from './$types';
@@ -59,6 +60,17 @@
 	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://moreswift.dev/blog" />
+	<meta property="og:site_name" content={site.name} />
+	<meta property="og:image" content={`${site.url}/og.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Blog — moreSwift" />
+	<meta
+		name="twitter:description"
+		content="Releases, engineering notes, and the occasional look behind the tools at moreSwift."
+	/>
+	<meta name="twitter:image" content={`${site.url}/og.png`} />
 </svelte:head>
 
 <section class="border-b border-line bg-paper">

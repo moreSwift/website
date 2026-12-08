@@ -28,19 +28,22 @@ bun run lint    # prettier + eslint
 bun run build   # production build
 ```
 
-## Open Graph image
+## Open Graph images
 
-The social preview is generated from `scripts/og/index.html`.
+Social previews are generated from the editable sources in `scripts/og/`:
+
+- `scripts/og/index.html` → `static/og.png` (1200×630)
+- `scripts/og/swift-bundler-3-0.svg` → `static/images/blog/swift-bundler-3.0-poster.png` (1200×675)
 
 ```sh
 bun run og
 ```
 
-This renders the template at 1200×630 and writes `static/og.png`. You can pass a custom output
-path as the first argument:
+To regenerate only one target, pass part of its source or output path:
 
 ```sh
-bun run og some/other/preview.png
+bun run og swift-bundler-3-0
+bun run og static/og.png
 ```
 
 The generator uses a local Chrome or Chromium installation. If it can’t find one, set
@@ -54,8 +57,9 @@ The generator uses a local Chrome or Chromium installation. If it can’t find o
 - `src/lib/content/` — projects, videos, principles, community links and platform data
 - `src/lib/site.ts` — external URLs and navigation
 - `src/routes/layout.css` — theme tokens, fonts and shared utilities
-- `scripts/og/index.html` — editable Open Graph template
-- `scripts/generate-og.mjs` — renders the template to `static/og.png`
+- `scripts/og/index.html` — editable Open Graph template for `static/og.png`
+- `scripts/og/swift-bundler-3-0.svg` — editable Open Graph artwork for the Swift Bundler 3.0 post
+- `scripts/generate-og.mjs` — renders the Open Graph sources to PNG
 - `static/images/showcase/` — cross-platform app screenshots
 - `static/images/video-thumbnails/` — YouTube thumbnails
 

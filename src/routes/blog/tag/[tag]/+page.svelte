@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Section from '$lib/components/site/Section.svelte';
 	import PostList from '$lib/components/blog/PostList.svelte';
+	import { site } from '$lib/site';
 	import type { PageData } from './$types';
 	import ArrowLeft from 'phosphor-svelte/lib/ArrowLeft';
 
@@ -16,7 +17,18 @@
 		content={`Posts tagged ${data.tag.name} on the moreSwift blog.`}
 	/>
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={`https://moreswift.dev/blog/tag/${data.tag.slug}`} />
+	<meta property="og:url" content={`${site.url}/blog/tag/${data.tag.slug}`} />
+	<meta property="og:site_name" content={site.name} />
+	<meta property="og:image" content={`${site.url}/og.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={`${data.tag.name} — moreSwift blog`} />
+	<meta
+		name="twitter:description"
+		content={`Posts tagged ${data.tag.name} on the moreSwift blog.`}
+	/>
+	<meta name="twitter:image" content={`${site.url}/og.png`} />
 </svelte:head>
 
 <section class="border-b border-line bg-paper">
