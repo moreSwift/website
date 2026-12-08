@@ -54,7 +54,7 @@
 
 			.eyebrow {
 				font-family: 'Source Sans 3', sans-serif;
-				font-size: 14px;
+				font-size: 32px;
 				font-weight: 600;
 				fill: #b8431f;
 			}
@@ -67,32 +67,10 @@
 				fill: #1c1916;
 			}
 
-			.headline-accent {
-				font-family: 'Source Serif 4', serif;
-				font-size: 45px;
-				font-weight: 700;
-				font-style: italic;
-				fill: #b8431f;
-			}
-
 			.lead {
 				font-family: 'Source Sans 3', sans-serif;
-				font-size: 16.7px;
+				font-size: 28px;
 				font-weight: 400;
-				fill: #5e554a;
-			}
-
-			.card-label {
-				font-family: 'Source Sans 3', sans-serif;
-				font-size: 12px;
-				font-weight: 400;
-				fill: #6b6155;
-			}
-
-			.pill-label {
-				font-family: 'JetBrains Mono', monospace;
-				font-size: 11px;
-				font-weight: 500;
 				fill: #5e554a;
 			}
 		</style>
@@ -121,8 +99,8 @@
 	<text class="headline" x="64" y="333">
 		Ship Swift apps anywhere
 	</text>
-	<text class="lead" x="64" y="379">Four years after 2.0, Swift Bundler can build and</text>
-	<text class="lead" x="64" y="401">package Swift apps for every major platform.</text>
+	<text class="lead" x="64" y="389">Four years after 2.0, Swift Bundler can build and</text>
+	<text class="lead" x="64" y="421">package Swift apps for every major platform.</text>
 
 	<!-- Platform screenshots -->
 	<g clip-path="url(#mac-card-clip)">
