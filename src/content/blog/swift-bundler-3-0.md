@@ -4,7 +4,7 @@ description: "Four years after 2.0, Swift Bundler can build and package Swift ap
 date: 2026-11-30
 tags: ["swift-bundler", "releases"]
 author: "Rohan van Klinken"
-image: "/images/blog/swift-bundler-3.0-poster.png"
+image: "/images/blog/swift-bundler-3.0-poster.png?v=1"
 ---
 
 Swift Bundler is a packaging tool for SwiftPM executables. It turns a SwiftPM project that you can run locally, into an app that you can ship users, regardless of the UI framework you choose to use.
